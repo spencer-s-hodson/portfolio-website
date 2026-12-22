@@ -251,28 +251,29 @@ export function ToolGrid({ items }: { items: Tool[] }) {
     <ul className="tool-icons" aria-label="Technologies">
       {items.map((tool) => {
         const icon = techIconSrc(tool.name);
-        const letters = tool.name
-          .split(/[\s.]+/)
-          .map((part) => part[0])
-          .join("")
-          .slice(0, 2)
-          .toUpperCase();
+
+        // No icon on disk: show the name itself, since initials alone don't read.
+        if (!icon) {
+          return (
+            <li key={tool.id} className="tool-icon">
+              <span className="tool-icon-face tool-icon-face-text">
+                {tool.name}
+              </span>
+            </li>
+          );
+        }
 
         return (
           <li key={tool.id} className="tool-icon">
             <span className="tool-icon-face">
-              {icon ? (
-                // eslint-disable-next-line @next/next/no-img-element -- colored brand assets from /public
-                <img
-                  src={icon}
-                  alt=""
-                  width={36}
-                  height={36}
-                  className="tool-icon-img"
-                />
-              ) : (
-                <span className="tool-icon-fallback display">{letters}</span>
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element -- colored brand assets from /public */}
+              <img
+                src={icon}
+                alt=""
+                width={36}
+                height={36}
+                className="tool-icon-img"
+              />
               <span className="stack-tip" aria-hidden="true">
                 {tool.name}
               </span>
