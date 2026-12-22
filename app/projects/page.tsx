@@ -14,7 +14,6 @@ export default function ProjectsPage() {
         bright="Recent"
         dim="Projects"
         lede="Systems worth judging: what the problem was, what I built, and how it held up."
-        note="Synthetic project names · replace in lib/content.ts"
       />
       <div className="page-body">
         <ProjectList items={projects} />

@@ -1119,11 +1119,12 @@ a.row:hover .project-tile-img {
   object-fit: contain;
 }
 
-.tool-icon-fallback {
+.tool-icon-face-text {
+  width: auto;
+  padding-inline: 1rem;
   font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .tool-group + .tool-group {
